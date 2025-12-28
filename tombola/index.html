@@ -1,0 +1,303 @@
+<html>
+	<head>
+		<title>Tombolata Rione Pilarella</title>
+		<script src="jquery-1.11.3.min.js"></script>
+		<script src="jquery-ui-1.11.4.custom/jquery-ui.js"></script>
+		<link href="jquery-ui-1.11.4.custom/jquery-ui.css" rel="stylesheet"></link>
+		<style>
+			
+			body{
+				background-color:#ddd;
+			}
+			
+			#container{
+				margin:auto;
+				width:1170px;
+				min-height:500px;
+				background-color:#ddd;
+			}
+			
+			#header{
+				width:100%;
+				height:120px;
+			}
+			
+			#logo_img{
+				
+			}
+			
+			#image_logo{
+				height:90px;
+				margin:10px 10px 50px 10px;
+			}
+			
+			#corpo{
+				background-color:#eee;
+				margin:auto;
+				width:1024px;
+				height:90%;
+			}
+			
+			#block1{
+				float:left;
+				margin-left:40px;
+			}
+			#block2{
+				float:right;
+				margin-right:40px;
+			}
+			#block3{
+				float:left;
+				margin-left:40px;
+			}
+			#block4{
+				float:right;
+				margin-right:40px;
+			}
+			#block5{
+				float:left;
+				margin-left:40px;
+			}
+			#block6{
+				float:right;
+				margin-right:40px;
+			}
+			
+			
+			.block{
+				width:450px;
+				background-color:#09094A;
+				height:270px;
+				margin-top:30px;				
+			}
+			
+			.row{
+				height:80px;
+			}
+			
+			.number{
+				height:100%;
+				width:80px;
+				margin:5px;
+				background-color:#eee;
+				color:#09094A;
+				float:left;		
+				font-size:60px;	
+			}
+			
+			.number_clicked{
+				height:100%;
+				width:80px;
+				margin:5px;
+				background-color:red;
+				float:left;		
+				font-size:60px;	
+				color:white;
+			}
+			
+			.pre{
+				margin:auto;
+				vertical-align: middle;
+				text-align:center;
+			}
+		
+		</style>
+		<script>
+		
+			$( document ).ready(function() {
+   
+   				$(".number").click(function(){
+   					
+   					$(this).removeClass("number").addClass("number_clicked");
+   					
+   					$.getJSON( "./num.json", function( data ) {
+
+  						var numero = {numeri:'2'} // a new movie object
+						data.push(numero);      
+				});
+   				
+   				});
+   				
+   				$( ".number" ).dblclick(function() {
+   				
+ 					if($(this).hasClass("number_clicked")){
+ 					
+ 					$(this).removeClass("number_clicked").addClass("number");
+ 					
+ 					}
+ 					
+ 					
+				});
+   				
+			});
+			
+		</script>
+	</head>
+	<body>
+		<div id="container">
+			<div id="header">
+				<div id="logo_img">
+					<img id="image_logo" src="img/header.png"/>
+				</div>
+			</div> <!-- header -->
+			<div id="corpo">
+				<div id="line1" class="line">
+					<div id="block1" class="block"> 
+						<div id="block_container">
+							<div class="row">
+								<div id="1" class="number"><div class="pre">1</div></div>
+								<div id="2" class="number"><div class="pre">2</div></div>
+								<div id="3" class="number"><div class="pre">3</div></div>
+								<div id="4" class="number"><div class="pre">4</div></div>
+								<div id="5" class="number"><div class="pre">5</div></div>
+							</div>
+							<div class="row">
+								<div id="11" class="number"><div class="pre">11</div></div>
+								<div id="12" class="number"><div class="pre">12</div></div>
+								<div id="13" class="number"><div class="pre">13</div></div>
+								<div id="14" class="number"><div class="pre">14</div></div>
+								<div id="15" class="number"><div class="pre">15</div></div>
+							</div>
+							<div class="row">
+								<div id="21" class="number"><div class="pre">21</div></div>
+								<div id="22" class="number"><div class="pre">22</div></div>
+								<div id="23" class="number"><div class="pre">23</div></div>
+								<div id="24" class="number"><div class="pre">24</div></div>
+								<div id="25" class="number"><div class="pre">25</div></div>
+							</div>
+						</div>
+					</div>
+					<div id="block2" class="block"> 
+						<div id="block_container">
+							<div class="row">
+								<div id="6" class="number"><div class="pre">6</div></div>
+								<div id="7" class="number"><div class="pre">7</div></div>
+								<div id="8" class="number"><div class="pre">8</div></div>
+								<div id="9" class="number"><div class="pre">9</div></div>
+								<div id="10" class="number"><div class="pre">10</div></div>
+							</div>
+							<div class="row">
+								<div id="16" class="number"><div class="pre">16</div></div>
+								<div id="17" class="number"><div class="pre">17</div></div>
+								<div id="18" class="number"><div class="pre">18</div></div>
+								<div id="19" class="number"><div class="pre">19</div></div>
+								<div id="20" class="number"><div class="pre">20</div></div>
+							</div>
+							<div class="row">
+								<div id="26" class="number"><div class="pre">26</div></div>
+								<div id="27" class="number"><div class="pre">27</div></div>
+								<div id="28" class="number"><div class="pre">28</div></div>
+								<div id="29" class="number"><div class="pre">29</div></div>
+								<div id="30" class="number"><div class="pre">30</div></div>
+							</div>
+						</div>
+					</div>
+				</div>
+				<div id="line2" class="line">
+					<div id="block3" class="block"> 
+						<div id="block_container">
+							<div class="row">
+								<div id="31" class="number"><div class="pre">31</div></div>
+								<div id="32" class="number"><div class="pre">32</div></div>
+								<div id="33" class="number"><div class="pre">33</div></div>
+								<div id="34" class="number"><div class="pre">34</div></div>
+								<div id="35" class="number"><div class="pre">35</div></div>
+							</div>
+							<div class="row">
+								<div id="41" class="number"><div class="pre">41</div></div>
+								<div id="42" class="number"><div class="pre">42</div></div>
+								<div id="43" class="number"><div class="pre">43</div></div>
+								<div id="44" class="number"><div class="pre">44</div></div>
+								<div id="45" class="number"><div class="pre">45</div></div>
+							</div>
+							<div class="row">
+								<div id="51" class="number"><div class="pre">51</div></div>
+								<div id="52" class="number"><div class="pre">52</div></div>
+								<div id="53" class="number"><div class="pre">53</div></div>
+								<div id="54" class="number"><div class="pre">54</div></div>
+								<div id="55" class="number"><div class="pre">55</div></div>
+							</div>
+						</div>
+					</div>
+					<div id="block4" class="block"> 
+						<div id="block_container">
+							<div class="row">
+								<div id="36" class="number"><div class="pre">36</div></div>
+								<div id="37" class="number"><div class="pre">37</div></div>
+								<div id="38" class="number"><div class="pre">38</div></div>
+								<div id="39" class="number"><div class="pre">39</div></div>
+								<div id="40" class="number"><div class="pre">40</div></div>
+							</div>
+							<div class="row">
+								<div id="46" class="number"><div class="pre">46</div></div>
+								<div id="47" class="number"><div class="pre">47</div></div>
+								<div id="48" class="number"><div class="pre">48</div></div>
+								<div id="49" class="number"><div class="pre">49</div></div>
+								<div id="50" class="number"><div class="pre">50</div></div>
+							</div>
+							<div class="row">
+								<div id="56" class="number"><div class="pre">56</div></div>
+								<div id="57" class="number"><div class="pre">57</div></div>
+								<div id="58" class="number"><div class="pre">58</div></div>
+								<div id="59" class="number"><div class="pre">59</div></div>
+								<div id="60" class="number"><div class="pre">60</div></div>
+							</div>
+						</div>
+					</div>
+				</div>
+				<div id="line3" class="line">
+					<div id="block5" class="block"> 
+						<div id="block_container">
+							<div class="row">
+								<div id="61" class="number"><div class="pre">61</div></div>
+								<div id="62" class="number"><div class="pre">62</div></div>
+								<div id="63" class="number"><div class="pre">63</div></div>
+								<div id="64" class="number"><div class="pre">64</div></div>
+								<div id="65" class="number"><div class="pre">65</div></div>
+							</div>
+							<div class="row">
+								<div id="71" class="number"><div class="pre">71</div></div>
+								<div id="72" class="number"><div class="pre">72</div></div>
+								<div id="73" class="number"><div class="pre">73</div></div>
+								<div id="74" class="number"><div class="pre">74</div></div>
+								<div id="75" class="number"><div class="pre">75</div></div>
+							</div>
+							<div class="row">
+								<div id="81" class="number"><div class="pre">81</div></div>
+								<div id="82" class="number"><div class="pre">82</div></div>
+								<div id="83" class="number"><div class="pre">83</div></div>
+								<div id="84" class="number"><div class="pre">84</div></div>
+								<div id="85" class="number"><div class="pre">85</div></div>
+							</div>
+						</div>
+					</div>
+					<div id="block6" class="block"> 
+						<div id="block_container">
+							<div class="row">
+								<div id="66" class="number"><div class="pre">66</div></div>
+								<div id="67" class="number"><div class="pre">67</div></div>
+								<div id="68" class="number"><div class="pre">68</div></div>
+								<div id="69" class="number"><div class="pre">69</div></div>
+								<div id="70" class="number"><div class="pre">70</div></div>
+							</div>
+							<div class="row">
+								<div id="76" class="number"><div class="pre">76</div></div>
+								<div id="77" class="number"><div class="pre">77</div></div>
+								<div id="78" class="number"><div class="pre">78</div></div>
+								<div id="79" class="number"><div class="pre">79</div></div>
+								<div id="80" class="number"><div class="pre">80</div></div>
+							</div>
+							<div class="row">
+								<div id="86" class="number"><div class="pre">86</div></div>
+								<div id="87" class="number"><div class="pre">87</div></div>
+								<div id="88" class="number"><div class="pre">88</div></div>
+								<div id="89" class="number"><div class="pre">89</div></div>
+								<div id="90" class="number"><div class="pre">90</div></div>
+							</div>
+						</div>
+					</div>
+				</div>
+			</div> <!-- corpo -->
+		</div>
+	</body>
+</html>

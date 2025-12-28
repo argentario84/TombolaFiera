@@ -1,0 +1,658 @@
+/* Reset e base */
+* {
+    margin: 0;
+    padding: 0;
+    box-sizing: border-box;
+}
+
+:root {
+    --primary-color: #09094A;
+    --secondary-color: #1a1a6e;
+    --accent-color: #e63946;
+    --bg-color: #1a1a2e;
+    --card-bg: #16213e;
+    --text-color: #ffffff;
+    --text-muted: #a0a0a0;
+    --success-color: #2ecc71;
+    --gold-color: #f1c40f;
+}
+
+html, body {
+    height: 100%;
+    font-family: 'Segoe UI', Tahoma, Geneva, Verdana, sans-serif;
+    background: var(--bg-color);
+    color: var(--text-color);
+    overflow-x: hidden;
+}
+
+/* Schermate */
+.screen {
+    display: none;
+    min-height: 100vh;
+}
+
+.screen.active {
+    display: block;
+}
+
+/* Menu principale */
+.menu-container {
+    display: flex;
+    flex-direction: column;
+    align-items: center;
+    justify-content: center;
+    min-height: 100vh;
+    padding: 2rem;
+    background: linear-gradient(135deg, var(--bg-color) 0%, var(--primary-color) 100%);
+}
+
+.menu-header {
+    text-align: center;
+    margin-bottom: 3rem;
+}
+
+.menu-logo {
+    max-width: 300px;
+    height: auto;
+    margin-bottom: 1.5rem;
+}
+
+.menu-header h1 {
+    font-size: 3rem;
+    margin-bottom: 0.5rem;
+    text-shadow: 2px 2px 4px rgba(0,0,0,0.5);
+}
+
+.menu-subtitle {
+    font-size: 1.3rem;
+    color: var(--text-muted);
+}
+
+.menu-options {
+    display: flex;
+    gap: 3rem;
+    flex-wrap: wrap;
+    justify-content: center;
+}
+
+.menu-btn {
+    display: flex;
+    flex-direction: column;
+    align-items: center;
+    justify-content: center;
+    width: 280px;
+    height: 280px;
+    border: none;
+    border-radius: 20px;
+    cursor: pointer;
+    transition: all 0.3s ease;
+    font-family: inherit;
+}
+
+.menu-btn:hover {
+    transform: translateY(-10px);
+    box-shadow: 0 20px 40px rgba(0,0,0,0.4);
+}
+
+.tombola-btn {
+    background: linear-gradient(135deg, #667eea 0%, #764ba2 100%);
+}
+
+.mercante-btn {
+    background: linear-gradient(135deg, #f093fb 0%, #f5576c 100%);
+}
+
+.btn-icon {
+    font-size: 5rem;
+    margin-bottom: 1rem;
+}
+
+.btn-text {
+    font-size: 1.8rem;
+    font-weight: bold;
+    color: white;
+    margin-bottom: 0.5rem;
+}
+
+.btn-desc {
+    font-size: 1rem;
+    color: rgba(255,255,255,0.8);
+}
+
+/* Header del gioco */
+.game-header {
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+    padding: 1rem 2rem;
+    background: var(--primary-color);
+    box-shadow: 0 4px 6px rgba(0,0,0,0.3);
+    position: sticky;
+    top: 0;
+    z-index: 100;
+}
+
+.header-logo {
+    height: 60px;
+}
+
+.header-actions {
+    display: flex;
+    align-items: center;
+    gap: 1.5rem;
+}
+
+.counter {
+    font-size: 1.2rem;
+    font-weight: bold;
+    background: var(--card-bg);
+    padding: 0.5rem 1rem;
+    border-radius: 8px;
+}
+
+.back-btn, .reset-btn {
+    padding: 0.7rem 1.5rem;
+    border: none;
+    border-radius: 8px;
+    cursor: pointer;
+    font-size: 1rem;
+    font-weight: bold;
+    transition: all 0.2s;
+}
+
+.back-btn {
+    background: transparent;
+    border: 2px solid white;
+    color: white;
+}
+
+.back-btn:hover {
+    background: white;
+    color: var(--primary-color);
+}
+
+.reset-btn {
+    background: var(--accent-color);
+    color: white;
+}
+
+.reset-btn:hover {
+    background: #c0392b;
+}
+
+/* Tabellone Tombola */
+.tombola-board {
+    display: grid;
+    grid-template-columns: repeat(10, 1fr);
+    gap: 8px;
+    padding: 2rem;
+    max-width: 1400px;
+    margin: 0 auto;
+}
+
+.tombola-number {
+    aspect-ratio: 1;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    font-size: 2.5rem;
+    font-weight: bold;
+    background: var(--card-bg);
+    border-radius: 12px;
+    cursor: pointer;
+    transition: all 0.2s;
+    border: 3px solid transparent;
+    user-select: none;
+}
+
+.tombola-number:hover {
+    transform: scale(1.05);
+    border-color: var(--gold-color);
+}
+
+.tombola-number.drawn {
+    background: var(--accent-color);
+    animation: pulse 0.3s ease;
+}
+
+@keyframes pulse {
+    0% { transform: scale(1); }
+    50% { transform: scale(1.2); }
+    100% { transform: scale(1); }
+}
+
+/* Barra di ricerca carte */
+.search-container {
+    padding: 1rem 2rem;
+    max-width: 700px;
+    margin: 0 auto;
+    position: relative;
+}
+
+.search-row {
+    display: flex;
+    gap: 1rem;
+    align-items: center;
+}
+
+.timer-selector {
+    display: flex;
+    align-items: center;
+    gap: 0.5rem;
+    white-space: nowrap;
+}
+
+.timer-selector label {
+    font-size: 0.9rem;
+    color: var(--text-muted);
+}
+
+.timer-selector select {
+    padding: 0.8rem 1rem;
+    font-size: 1rem;
+    border: 2px solid var(--secondary-color);
+    border-radius: 8px;
+    background: var(--card-bg);
+    color: var(--text-color);
+    cursor: pointer;
+    outline: none;
+}
+
+.timer-selector select:focus {
+    border-color: var(--gold-color);
+}
+
+#search-carte {
+    flex: 1;
+    width: 100%;
+    padding: 1rem 1.5rem;
+    font-size: 1.1rem;
+    border: 2px solid var(--secondary-color);
+    border-radius: 12px;
+    background: var(--card-bg);
+    color: var(--text-color);
+    outline: none;
+    transition: all 0.2s;
+}
+
+#search-carte:focus {
+    border-color: var(--gold-color);
+    box-shadow: 0 0 15px rgba(241, 196, 15, 0.3);
+}
+
+#search-carte::placeholder {
+    color: var(--text-muted);
+}
+
+.search-results {
+    position: absolute;
+    top: 100%;
+    left: 2rem;
+    right: 2rem;
+    background: var(--card-bg);
+    border-radius: 12px;
+    box-shadow: 0 10px 30px rgba(0,0,0,0.5);
+    max-height: 300px;
+    overflow-y: auto;
+    z-index: 200;
+    display: none;
+}
+
+.search-results.active {
+    display: block;
+}
+
+.search-result-item {
+    display: flex;
+    align-items: center;
+    padding: 0.8rem 1rem;
+    cursor: pointer;
+    transition: background 0.2s;
+    border-bottom: 1px solid rgba(255,255,255,0.1);
+}
+
+.search-result-item:hover {
+    background: var(--secondary-color);
+}
+
+.search-result-item:last-child {
+    border-bottom: none;
+}
+
+.search-result-num {
+    background: var(--accent-color);
+    color: white;
+    font-weight: bold;
+    padding: 0.3rem 0.6rem;
+    border-radius: 6px;
+    margin-right: 1rem;
+    min-width: 40px;
+    text-align: center;
+}
+
+.search-result-name {
+    flex: 1;
+}
+
+.search-no-results {
+    padding: 1rem;
+    text-align: center;
+    color: var(--text-muted);
+}
+
+/* Carta evidenziata dalla ricerca */
+.mercante-card.highlighted {
+    border-color: var(--gold-color);
+    box-shadow: 0 0 20px rgba(241, 196, 15, 0.5);
+    animation: highlight-pulse 1s ease infinite;
+}
+
+@keyframes highlight-pulse {
+    0%, 100% { box-shadow: 0 0 20px rgba(241, 196, 15, 0.5); }
+    50% { box-shadow: 0 0 40px rgba(241, 196, 15, 0.8); }
+}
+
+/* Tabellone Mercante in Fiera */
+.mercante-board {
+    display: grid;
+    grid-template-columns: repeat(10, 1fr);
+    gap: 10px;
+    padding: 2rem;
+    max-width: 1600px;
+    margin: 0 auto;
+}
+
+.mercante-card {
+    aspect-ratio: 3/4;
+    background: var(--card-bg);
+    border-radius: 8px;
+    cursor: pointer;
+    transition: all 0.2s;
+    border: 3px solid transparent;
+    overflow: hidden;
+    position: relative;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+}
+
+.mercante-card img {
+    width: 100%;
+    height: 100%;
+    object-fit: cover;
+}
+
+.mercante-card .card-number {
+    position: absolute;
+    top: 50%;
+    left: 50%;
+    transform: translate(-50%, -50%);
+    font-size: 2rem;
+    font-weight: bold;
+    color: var(--text-muted);
+}
+
+.mercante-card:hover {
+    transform: scale(1.05);
+    border-color: var(--gold-color);
+    z-index: 10;
+}
+
+.mercante-card.drawn {
+    opacity: 0.3;
+    filter: grayscale(100%);
+}
+
+.mercante-card.drawn::after {
+    content: '✓';
+    position: absolute;
+    top: 50%;
+    left: 50%;
+    transform: translate(-50%, -50%);
+    font-size: 4rem;
+    color: var(--success-color);
+    text-shadow: 2px 2px 4px rgba(0,0,0,0.8);
+}
+
+/* Ultimi estratti nell'header (Tombola) */
+.header-last-drawn {
+    display: flex;
+    align-items: center;
+    gap: 0.8rem;
+    background: var(--card-bg);
+    padding: 0.5rem 1rem;
+    border-radius: 12px;
+}
+
+.header-last-label {
+    font-size: 0.85rem;
+    color: var(--text-muted);
+    white-space: nowrap;
+}
+
+.header-last-numbers {
+    display: flex;
+    align-items: center;
+    gap: 0.4rem;
+}
+
+.header-number-item {
+    font-size: 1rem;
+    font-weight: bold;
+    color: var(--text-muted);
+    background: var(--secondary-color);
+    padding: 0.3rem 0.5rem;
+    border-radius: 6px;
+    min-width: 32px;
+    text-align: center;
+    transition: all 0.3s ease;
+}
+
+.header-number-item.latest {
+    font-size: 1.6rem;
+    color: var(--gold-color);
+    background: var(--accent-color);
+    padding: 0.4rem 0.7rem;
+    min-width: 45px;
+    box-shadow: 0 0 15px rgba(230, 57, 70, 0.5);
+    animation: pulse-latest 1s ease infinite;
+}
+
+@keyframes pulse-latest {
+    0%, 100% { transform: scale(1); }
+    50% { transform: scale(1.05); }
+}
+
+/* Ultimo estratto (Mercante) */
+.last-drawn {
+    position: fixed;
+    bottom: 2rem;
+    right: 2rem;
+    background: var(--primary-color);
+    padding: 1.5rem 2rem;
+    border-radius: 16px;
+    box-shadow: 0 10px 30px rgba(0,0,0,0.5);
+    display: flex;
+    align-items: center;
+    gap: 1rem;
+    z-index: 50;
+}
+
+.last-label {
+    font-size: 1rem;
+    color: var(--text-muted);
+}
+
+.last-number {
+    font-size: 4rem;
+    font-weight: bold;
+    color: var(--gold-color);
+    min-width: 100px;
+    text-align: center;
+}
+
+.last-card {
+    width: 80px;
+    height: 110px;
+    background: var(--card-bg);
+    border-radius: 8px;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    overflow: hidden;
+}
+
+.last-card img {
+    width: 100%;
+    height: 100%;
+    object-fit: cover;
+}
+
+/* Modal */
+.modal {
+    display: none;
+    position: fixed;
+    top: 0;
+    left: 0;
+    width: 100%;
+    height: 100%;
+    background: rgba(0,0,0,0.9);
+    z-index: 1000;
+    align-items: center;
+    justify-content: center;
+    cursor: pointer;
+}
+
+.modal.active {
+    display: flex;
+}
+
+.modal-content {
+    position: relative;
+    max-width: 90vw;
+    max-height: 90vh;
+}
+
+.modal-content img {
+    max-width: 100%;
+    max-height: 90vh;
+    border-radius: 12px;
+    box-shadow: 0 20px 60px rgba(0,0,0,0.5);
+}
+
+.modal-close {
+    position: absolute;
+    top: -40px;
+    right: 0;
+    font-size: 2rem;
+    color: white;
+    cursor: pointer;
+}
+
+/* Info carta nella modale */
+#modal-card-info {
+    text-align: center;
+    margin-top: 1rem;
+}
+
+.modal-card-name {
+    font-size: 2rem;
+    font-weight: bold;
+    color: var(--gold-color);
+    text-shadow: 2px 2px 4px rgba(0,0,0,0.8);
+    margin-bottom: 0.5rem;
+}
+
+.modal-countdown {
+    font-size: 1.2rem;
+    color: var(--text-muted);
+}
+
+.modal-countdown span {
+    color: var(--accent-color);
+    font-weight: bold;
+}
+
+/* Responsive */
+@media (max-width: 1200px) {
+    .tombola-board {
+        grid-template-columns: repeat(9, 1fr);
+    }
+
+    .mercante-board {
+        grid-template-columns: repeat(8, 1fr);
+    }
+
+    .tombola-number {
+        font-size: 2rem;
+    }
+}
+
+@media (max-width: 900px) {
+    .tombola-board {
+        grid-template-columns: repeat(6, 1fr);
+    }
+
+    .mercante-board {
+        grid-template-columns: repeat(5, 1fr);
+    }
+
+    .menu-options {
+        flex-direction: column;
+        gap: 2rem;
+    }
+
+    .menu-btn {
+        width: 240px;
+        height: 240px;
+    }
+
+    .game-header {
+        flex-wrap: wrap;
+        gap: 1rem;
+    }
+
+    .last-drawn {
+        bottom: 1rem;
+        right: 1rem;
+        left: 1rem;
+        justify-content: center;
+    }
+}
+
+@media (max-width: 600px) {
+    .tombola-board {
+        grid-template-columns: repeat(5, 1fr);
+        gap: 5px;
+        padding: 1rem;
+    }
+
+    .mercante-board {
+        grid-template-columns: repeat(4, 1fr);
+        gap: 5px;
+        padding: 1rem;
+    }
+
+    .tombola-number {
+        font-size: 1.5rem;
+    }
+
+    .header-logo {
+        height: 40px;
+    }
+
+    .counter {
+        font-size: 0.9rem;
+    }
+}
+
+/* Fullscreen mode ottimizzato per proiezione */
+@media (min-width: 1920px) {
+    .tombola-number {
+        font-size: 3.5rem;
+    }
+
+    .last-number {
+        font-size: 6rem;
+    }
+}
